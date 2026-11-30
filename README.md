@@ -5,7 +5,7 @@
 Three public Reserve Bank of India datasets - the Inflation Expectations Survey of Households, the category-level CPI and the daily USD/INR exchange rate - are cleaned and merged in seven Jupyter notebooks, aggregated through SQL Server views, and summarized in a five-page Streamlit dashboard. Every number on screen traces back to a notebook cell and a SQL view.
 
 <!-- SCREENSHOT 01: run the dashboard (streamlit run dashboard/app.py), open the Overview page in a maximized browser and capture the full page. Save as docs/screenshots/01_overview.png -->
-![Dashboard Overview page: three question headlines, five KPI cards and the expectations-vs-CPI hero chart](docs/screenshots/01_overview.png)
+![Dashboard Overview page: three question headlines, five KPI cards and the expectations-vs-CPI hero chart](images/overview.png)
 
 ---
 
@@ -121,7 +121,7 @@ The winning model's next-month point forecast is **6.1%** with a 95% interval of
 > **Reference run.** These numbers come from the shipped reference run. The forecasting table uses the full CPI history, so it reproduces as-is; the classifier table reflects the one bundled survey round (Round 85, Sep-2026, 5,987 households). Drop rounds 31-84 into `data/raw/survey/` and re-run notebooks 01-06 to refresh every number with the full 2013-2026 history.
 
 <!-- SCREENSHOT 02: on the dashboard, open the Q2 page and capture the classifier section (metrics table + feature importance chart). Save as docs/screenshots/02_q2_classifier.png -->
-![Q2 page, classifier section: metrics table and feature importance ranking](docs/screenshots/02_q2_classifier.png)
+![Q2 page, classifier section: metrics table and feature importance ranking](images/q2_metrics.png)
 
 ---
 
@@ -138,22 +138,24 @@ No SQL Server is needed at view time - the dashboard reads static CSV exports. R
 **Q1 Expectation gap.** A sidebar filters the raw household table (survey round, age group, gender, occupation, city) and every statistic on the page - including the demographic charts - recomputes from the filtered rows, just like the app recomputes medians in pandas. Five KPIs, the expectations-vs-CPI time series, and gap breakdowns by age, occupation, gender and city.
 
 <!-- SCREENSHOT 03: on the Q1 page, pick a round and one age filter in the sidebar, then capture the KPI row plus the gap-over-rounds chart. Save as docs/screenshots/03_q1_gap.png -->
-![Q1 page: KPI row and the expectation-vs-CPI chart across rounds](docs/screenshots/03_q1_gap.png)
+![Q1 page: KPI row and the expectation-vs-CPI chart across rounds](images/q1_kpis.png)
 
 **Q2 ML results.** Classifier metrics (cross-validation and holdout), the feature importance ranking, the forecaster league table, the holdout overlay of actual vs predicted CPI, and the next-month forecast with its 95% interval.
 
 <!-- SCREENSHOT 04: still on the Q2 page, capture the forecaster section: metrics table, holdout overlay and next-month forecast. Save as docs/screenshots/04_q2_forecast.png -->
-![Q2 page, forecaster section: model comparison and next-month forecast with 95% interval](docs/screenshots/04_q2_forecast.png)
+![Q2 page, forecaster section: model comparison](images/q2_forecast_chart.png)
+![Q2_page, forecaster section: next-month forecast with 95% interval](images/q2_forecast_metrics.png)
+
 
 **Q3 Granger causality.** The survey panel chart, the Granger p-value heatmap (toggle between the bimonthly survey panel and the monthly macro cross-check), the significant-directions table, ADF stationarity checks, and the USD-shock impulse response once the panel is long enough.
 
 <!-- SCREENSHOT 05: on the Q3 page, set the panel toggle to bimonthly (after your full 55-round run) and capture the p-value heatmap and significant findings table. Save as docs/screenshots/05_q3_granger.png -->
-![Q3 page: Granger p-value heatmap and the significant directions table](docs/screenshots/05_q3_granger.png)
+![Q3 page: Granger p-value heatmap and the significant directions table](images/q3_results.png)
 
 **Data and methods.** Sources, the pipeline, the cleaning steps, previews of each processed table, and the caveats behind every number.
 
 <!-- SCREENSHOT 06: capture the Data and methods page (collapse or expand the previews as you prefer). Save as docs/screenshots/06_data_methods.png -->
-![Data and methods page: sources, pipeline and table previews](docs/screenshots/06_data_methods.png)
+![Data and methods page: sources, pipeline and table previews](images/data_methods.png)
 
 Every page ends with the same footer: which tables feed the project, the latest round label and household count, and when the exports were generated.
 
@@ -175,9 +177,6 @@ All heavy data lifting happens in SQL Server, written once and re-runnable, not 
 - Every column is wrapped in `TRY_CAST`, so it does not matter how the import wizard typed the CSV columns.
 - Notebooks 02-06 only `SELECT` from views - no table writes after the initial import.
 - `sql/example_queries.sql` holds eleven ready-to-run exploration batches for SSMS.
-
-<!-- SCREENSHOT 07: in SSMS, run the smoke test at the bottom of 01_views.sql and capture the Object Explorer plus the nine views with their row counts. Save as docs/screenshots/07_ssms_views.png -->
-![SSMS: the nine analysis views and the smoke-test row counts](docs/screenshots/07_ssms_views.png)
 
 ---
 
@@ -267,9 +266,6 @@ inflation-expectations/
 | 06 | `06_export_for_app` | Verifies every dashboard file exists and is fresh; must run last |
 
 Run order matters: 00 and 01 first, then the SSMS step, then 02-06 top to bottom. The training notebooks print progress as they go - fit tables, fold-by-fold scores, holdout charts - so the whole training process is visible in one place.
-
-<!-- SCREENSHOT 08: open notebook 04 in Jupyter after a run and capture the training-progress cells (GPU flag, per-model holdout table, holdout chart). Save as docs/screenshots/08_notebook_training.png -->
-![Notebook 04 in Jupyter: GPU detection, model training progress and the holdout comparison chart](docs/screenshots/08_notebook_training.png)
 
 ---
 
