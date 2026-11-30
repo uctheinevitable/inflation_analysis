@@ -1,0 +1,8 @@
+series,adf_pvalue,verdict
+bimonthly_cpi_yoy,0.0341979805676792,STATIONARY
+bimonthly_food_bev,0.17013373356824502,NON-STATIONARY
+bimonthly_usd_yoy_dep,0.005877236351982646,STATIONARY
+bimonthly_median_expectation,0.02895740573355313,STATIONARY
+monthly_cpi_yoy,0.3285457352463324,NON-STATIONARY
+monthly_food_bev,0.1974249388363044,NON-STATIONARY
+monthly_usd_yoy_dep,0.08341205858050066,NON-STATIONARY

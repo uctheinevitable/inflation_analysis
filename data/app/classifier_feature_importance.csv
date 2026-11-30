@@ -1,0 +1,53 @@
+feature,importance
+usd_inr_at_survey,0.17467041
+city_name_Kolkata,0.08377316
+housing_at_survey,0.07670562
+city_name_Bengaluru,0.068987444
+transport_comm_at_survey,0.05513893
+age_group_Up to 25 years,0.03429226
+city_name_Ranchi,0.030826608
+city_name_Jaipur,0.03065045
+city_name_Patna,0.030485207
+cpi_yoy_at_survey,0.024880769
+city_name_Delhi,0.02465385
+city_name_Hyderabad,0.023438385
+clothing_footwear_at_survey,0.018769095
+city_name_Thiruvananthapuram,0.01681777
+city_name_Ahmedabad,0.016482526
+health_at_survey,0.016429616
+city_name_Raipur,0.01546206
+age_group_25 to 30 years,0.015087588
+city_name_Guwahati,0.014446278
+city_name_Bangalore,0.014301077
+age_group_60 years and above,0.012896632
+city_name_Jammu,0.012447568
+city_name_Chennai,0.011820231
+city_name_Mumbai,0.011670121
+misc_at_survey,0.010420871
+gender_Female,0.010326612
+education_at_survey,0.009851956
+city_name_Bhubaneswar,0.009814
+food_bev_at_survey,0.00902961
+fuel_light_at_survey,0.00902602
+occupation_Homemaker,0.008009685
+pan_tobacco_at_survey,0.007907617
+city_name_Bhopal,0.007816962
+age_group_30 to 35 years,0.007782406
+usd_yoy_dep_at_survey,0.0075898007
+city_name_Nagpur,0.006329766
+occupation_HOMEMAKER,0.005995683
+city_name_Chandigarh,0.0059395777
+age_group_55 to 60 years,0.005803929
+occupation_Other category,0.005405252
+city_name_Lucknow,0.0053448845
+occupation_Daily workers,0.004505166
+occupation_Financial sector employees,0.0040797675
+occupation_Self-Employed,0.0039548557
+occupation_Other employees,0.0039304947
+occupation_Retired persons,0.003550906
+age_group_50 to 55 years,0.0034365198
+age_group_45 to 50 years,0.0031459606
+age_group_35 to 40 years,0.003043543
+age_group_40 to 45 years,0.0028245798
+gender_Male,0.0
+city_name_Kolhapur,0.0
